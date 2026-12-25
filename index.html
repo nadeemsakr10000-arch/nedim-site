@@ -82,6 +82,27 @@
     max-width:600px; margin-right:auto; margin-left:auto;
   }
 
+  /* زرار إعجاب الصفحة */
+  .hero-like { margin-top:16px; position:relative; z-index:2; }
+  .page-like-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 26px; border-radius:50px;
+    background:linear-gradient(135deg, rgba(212,175,106,0.18), rgba(212,175,106,0.05));
+    border:1.5px solid rgba(212,175,106,0.45);
+    color:var(--gold-light);
+    font-family:'Cairo', sans-serif;
+    font-size:0.98rem; font-weight:700;
+    cursor:pointer; transition:0.3s;
+  }
+  .page-like-btn:hover { background:rgba(212,175,106,0.3); transform:translateY(-2px); }
+  .page-like-btn.liked {
+    background:linear-gradient(135deg, rgba(220,60,80,0.28), rgba(220,60,80,0.1));
+    border-color:rgba(220,60,80,0.55);
+    color:#ff8a9a;
+    cursor:default;
+  }
+  .page-like-btn.liked:hover { transform:none; }
+
   .hero-deco {
     position:relative; z-index:2;
     margin-top:14px;
@@ -140,7 +161,6 @@
     border:1px dashed rgba(212,175,106,0.3); border-radius:14px; max-width:560px; margin:0 auto;
   }
 
-  /* Lightbox */
   .lightbox {
     display:none; position:fixed; inset:0; z-index:2000;
     background:rgba(8,6,5,0.92);
@@ -186,6 +206,30 @@
     text-align:center; color:#8a8070; font-size:0.9rem; padding:26px;
     border:1px dashed rgba(212,175,106,0.3); border-radius:14px; max-width:560px; margin:0 auto 30px;
   }
+  .review-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .like-btn {
+    display:inline-flex; align-items:center; gap:5px;
+    padding:4px 12px; border-radius:8px;
+    background:rgba(212,175,106,0.12); color:var(--gold-light);
+    border:1px solid rgba(212,175,106,0.3);
+    font-family:'Cairo', sans-serif; font-size:0.78rem;
+    cursor:pointer; transition:0.3s;
+  }
+  .like-btn:hover { background:rgba(212,175,106,0.28); }
+  .like-btn.liked {
+    background:rgba(220,60,80,0.22);
+    border-color:rgba(220,60,80,0.45);
+    color:#ff8a9a;
+    cursor:default;
+  }
+  .delete-btn {
+    background:rgba(220,60,60,0.15); color:#e07070;
+    border:1px solid rgba(220,60,60,0.35);
+    border-radius:8px; padding:4px 10px; font-size:0.75rem;
+    cursor:pointer; font-family:'Cairo', sans-serif;
+    transition:0.3s;
+  }
+  .delete-btn:hover { background:rgba(220,60,60,0.35); color:#fff; }
 
   .comment-form {
     max-width:520px; margin:0 auto;
@@ -209,16 +253,6 @@
   .comment-form button:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(212,175,106,0.3); }
   .comment-form button:disabled { opacity:0.5; cursor:wait; }
 
-  .delete-btn {
-    background:rgba(220,60,60,0.15); color:#e07070;
-    border:1px solid rgba(220,60,60,0.35);
-    border-radius:8px; padding:4px 10px; font-size:0.75rem;
-    cursor:pointer; font-family:'Cairo', sans-serif;
-    transition:0.3s; margin-top:10px;
-  }
-  .delete-btn:hover { background:rgba(220,60,60,0.35); color:#fff; }
-
-  /* قسم تواصل معايا */
   .contact-section {
     background:linear-gradient(180deg, #16120e 0%, #201a14 100%);
     padding:45px 6%;
@@ -254,8 +288,19 @@
   }
   .admin-secret:hover { background:rgba(212,175,106,0.15); color:rgba(212,175,106,0.6); }
 
+  .stats-secret {
+    position:fixed; bottom:12px; left:12px; z-index:999;
+    width:26px; height:26px; border-radius:50%;
+    background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.08);
+    font-family:'Cairo', sans-serif; font-size:0.68rem;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:0.3s;
+  }
+  .stats-secret:hover { background:rgba(212,175,106,0.15); color:rgba(212,175,106,0.6); }
+
   .wa-float {
-    position:fixed; bottom:14px; left:14px; z-index:998;
+    position:fixed; bottom:48px; left:14px; z-index:998;
     width:52px; height:52px; border-radius:50%;
     background:#25d366; color:#fff;
     display:none; align-items:center; justify-content:center;
@@ -263,7 +308,6 @@
     box-shadow:0 6px 18px rgba(37,211,102,0.4);
   }
 
-  /* زرار العودة للأعلى */
   .to-top {
     position:fixed; bottom:46px; right:14px; z-index:997;
     width:44px; height:44px; border-radius:50%;
@@ -284,6 +328,69 @@
   }
   footer .gold { color:var(--gold); }
   footer .phone { color:var(--gold-light); font-weight:700; direction:ltr; display:inline-block; }
+
+  /* مودال الإحصائيات */
+  .stats-modal {
+    display:none; position:fixed; inset:0; z-index:2001;
+    background:linear-gradient(180deg, #12100e 0%, #1a1511 100%);
+    overflow-y:auto;
+    padding:80px 6% 40px;
+  }
+  .stats-modal.open { display:block; }
+  .stats-page-title {
+    text-align:center; margin-bottom:40px;
+  }
+  .stats-page-title h2 {
+    font-size:clamp(1.6rem, 4vw, 2.2rem);
+    font-weight:800;
+  }
+  .stats-page-title h2 .gold {
+    background:var(--grad-gold);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .stats-page-title p { color:#a89d8c; }
+  .stats-cards {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:22px; max-width:760px; margin:0 auto;
+  }
+  .stat-card {
+    background:linear-gradient(150deg, #241e18, #16120e);
+    border:1px solid rgba(212,175,106,0.3);
+    border-radius:20px; padding:36px 24px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::before {
+    content:''; position:absolute; top:0; left:0; right:0;
+    height:3px;
+    background:var(--grad-gold);
+  }
+  .stat-icon { font-size:2rem; margin-bottom:8px; }
+  .stat-num {
+    font-size:clamp(2.5rem, 8vw, 4rem);
+    font-weight:800;
+    background:var(--grad-gold);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .stat-label { color:#c9bfb0; font-size:1rem; font-weight:600; }
+  .stats-close {
+    position:fixed; top:18px; right:20px;
+    width:42px; height:42px; border-radius:50%;
+    background:rgba(212,175,106,0.2); color:#fff;
+    border:1px solid rgba(212,175,106,0.5);
+    font-size:1.3rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:0.3s;
+    z-index:2002;
+  }
+  .stats-close:hover { background:rgba(212,175,106,0.5); }
 
   @media (max-width:640px) {
     header { padding:12px 4%; }
@@ -333,6 +440,13 @@
     <p>
       نحوّل جدرانك وأسقفك إلى تحف فنية تجمع بين أصالة الكلاسيك وأناقة المودرن.
     </p>
+  </div>
+
+  <div class="hero-like">
+    <button class="page-like-btn" id="pageLikeBtn" onclick="likePage()">
+      <span id="pageLikeIcon">🤍</span>
+      <span id="pageLikesCount">0</span> إعجاب
+    </button>
   </div>
 
   <div class="hero-deco" aria-hidden="true">
@@ -390,7 +504,6 @@
   </div>
 </section>
 
-<!-- قسم تواصل معايا -->
 <section class="contact-section">
   <div class="section-title">
     <h2>تواصل <span class="gold">معايا</span></h2>
@@ -416,20 +529,40 @@
   <p style="margin-top:4px; font-size:0.85rem;">للتواصل: <a href="tel:01022401156" class="phone" style="text-decoration:none;">01022401156</a></p>
 </footer>
 
-<!-- Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
   <button class="lightbox-close" onclick="closeLightbox(event)">✕</button>
   <img id="lightboxImg" src="" alt="صورة العمل">
 </div>
 
-<!-- أزرار عائمة -->
+<!-- صفحة الإحصائيات -->
+<div class="stats-modal" id="statsModal">
+  <button class="stats-close" onclick="closeStats()">✕</button>
+  <div class="stats-page-title">
+    <h2>📊 إحصائيات <span class="gold">الموقع</span></h2>
+    <p>أرقام محدثة لحظياً</p>
+  </div>
+  <div class="stats-cards">
+    <div class="stat-card">
+      <div class="stat-icon">👁️</div>
+      <div class="stat-num" id="statVisits">0</div>
+      <div class="stat-label">زائر</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">❤️</div>
+      <div class="stat-num" id="statLikes">0</div>
+      <div class="stat-label">إعجاب</div>
+    </div>
+  </div>
+</div>
+
 <button class="admin-secret" onclick="adminLogin()">1</button>
+<button class="stats-secret" onclick="statsLogin()">2</button>
 <a href="https://wa.me/201022401156?text=مرحبا%20نديم%2C%20أريد%20الاستفسار%20عن%20خدمات%20الديكور" target="_blank" class="wa-float">💬</a>
 <button class="to-top" id="toTop" onclick="scrollToTop()">↑</button>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, deleteDoc, setDoc, getDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBp4smtoIgk_noDwYlxFogtREIE42gttm8",
@@ -447,6 +580,8 @@
   const ADMIN_PASS = '123459';
   let adminMode = false;
   let currentReviews = [];
+  let currentPageLikes = 0;
+  let currentVisits = 0;
 
   /* ===== الإدارة ===== */
   window.adminLogin = function() {
@@ -461,6 +596,77 @@
     alert('تم فتح وضع الإدارة ✅');
   };
 
+  /* ===== إحصائيات (زرار 2) ===== */
+  window.statsLogin = function() {
+    const pass = prompt('أدخل كلمة السر:');
+    if (pass === null) return;
+    if (pass !== ADMIN_PASS) {
+      alert('كلمة السر غير صحيحة ❌');
+      return;
+    }
+    loadStatsForView();
+    document.getElementById('statsModal').classList.add('open');
+  };
+
+  window.closeStats = function() {
+    document.getElementById('statsModal').classList.remove('open');
+  };
+
+  async function loadStatsForView() {
+    try {
+      const visitsSnap = await getDoc(doc(db, 'stats', 'visits'));
+      const pageSnap = await getDoc(doc(db, 'stats', 'page'));
+      document.getElementById('statVisits').textContent = visitsSnap.exists() ? (visitsSnap.data().count || 0) : 0;
+      document.getElementById('statLikes').textContent = pageSnap.exists() ? (pageSnap.data().likes || 0) : 0;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  /* ===== إعجاب الصفحة ===== */
+  window.likePage = async function() {
+    if (localStorage.getItem('nedim_page_liked')) {
+      alert('لقد أعجبت بالصفحة بالفعل ❤️');
+      return;
+    }
+    try {
+      await setDoc(doc(db, 'stats', 'page'), { likes: increment(1) }, { merge: true });
+      localStorage.setItem('nedim_page_liked', '1');
+      await loadStats();
+      alert('شكراً لإعجابك ❤️');
+    } catch (e) {
+      console.error(e);
+      alert('حدث خطأ، حاول مرة أخرى');
+    }
+  };
+
+  async function loadStats() {
+    try {
+      const visitsSnap = await getDoc(doc(db, 'stats', 'visits'));
+      const pageSnap = await getDoc(doc(db, 'stats', 'page'));
+      currentVisits = visitsSnap.exists() ? (visitsSnap.data().count || 0) : 0;
+      currentPageLikes = pageSnap.exists() ? (pageSnap.data().likes || 0) : 0;
+      document.getElementById('pageLikesCount').textContent = currentPageLikes;
+      if (localStorage.getItem('nedim_page_liked')) {
+        document.getElementById('pageLikeBtn').classList.add('liked');
+        document.getElementById('pageLikeIcon').textContent = '❤️';
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  async function countVisit() {
+    if (localStorage.getItem('nedim_visited')) return;
+    try {
+      await setDoc(doc(db, 'stats', 'visits'), { count: increment(1) }, { merge: true });
+      localStorage.setItem('nedim_visited', '1');
+      await loadStats();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   /* ===== Lightbox ===== */
   window.openLightbox = function(src) {
     document.getElementById('lightboxImg').src = src;
@@ -471,13 +677,16 @@
     document.getElementById('lightbox').classList.remove('open');
   };
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    if (e.key === 'Escape') {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('statsModal').classList.remove('open');
+    }
   });
 
   /* ===== فلتر الكلمات الممنوعة ===== */
   function normalizeArabic(str) {
     return str
-      .replace(/[\u064B-\u065F\u0670]/g, '') // تشكيل
+      .replace(/[\u064B-\u065F\u0670]/g, '')
       .replace(/[أإآ]/g, 'ا')
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي')
@@ -508,7 +717,11 @@
     return false;
   }
 
-  /* ===== تحميل وعرض التعليقات ===== */
+  /* ===== التعليقات ===== */
+  function isCommentLiked(id) {
+    return !!localStorage.getItem('nedim_liked_comment_' + id);
+  }
+
   function renderReviews(list, forceAdmin) {
     const container = document.getElementById('reviewsList');
     const empty = document.getElementById('reviewsEmpty');
@@ -531,16 +744,45 @@
       text.textContent = data.text || '';
       card.appendChild(name);
       card.appendChild(text);
+
+      const actions = document.createElement('div');
+      actions.className = 'review-actions';
+
+      const liked = isCommentLiked(d.id);
+      const likeBtn = document.createElement('button');
+      likeBtn.className = 'like-btn' + (liked ? ' liked' : '');
+      likeBtn.innerHTML = (liked ? '❤️' : '🤍') + ' ' + (data.likes || 0);
+      likeBtn.onclick = () => likeComment(d.id);
+      actions.appendChild(likeBtn);
+
       if (adminMode || forceAdmin) {
         const del = document.createElement('button');
         del.className = 'delete-btn';
         del.textContent = '🗑️ حذف';
         del.onclick = () => askDelete(d.id);
-        card.appendChild(del);
+        actions.appendChild(del);
       }
+
+      card.appendChild(actions);
       container.appendChild(card);
     });
   }
+
+  window.likeComment = async function(id) {
+    const key = 'nedim_liked_comment_' + id;
+    if (localStorage.getItem(key)) {
+      alert('لقد أعجبت بهذا التعليق بالفعل ❤️');
+      return;
+    }
+    try {
+      await setDoc(doc(db, 'comments', id), { likes: increment(1) }, { merge: true });
+      localStorage.setItem(key, '1');
+      await loadReviews();
+    } catch (e) {
+      console.error(e);
+      alert('حدث خطأ، حاول مرة أخرى');
+    }
+  };
 
   async function loadReviews(forceAdmin) {
     try {
@@ -578,19 +820,15 @@
       alert('من فضلك اكتب تعليقك');
       return;
     }
-
     if (text.length < 2) {
       alert('التعليق قصير جداً');
       return;
     }
-
-    // فلترة الكلمات الممنوعة
     if (containsBadWords(name) || containsBadWords(text)) {
       alert('عذراً، التعليق يحتوي على كلمات غير لائقة ❌');
       return;
     }
 
-    // منع التكرار من نفس الجهاز
     const lastKey = 'nedim_last_review';
     const lastVal = localStorage.getItem(lastKey) || '';
     const sig = normalizeArabic(name) + '|' + normalizeArabic(text);
@@ -599,7 +837,6 @@
       return;
     }
 
-    // منع التكرار لو موجود أصلاً في القائمة
     const exists = currentReviews.some(d => {
       const data = d.data();
       return normalizeArabic(data.name || 'زائر') === normalizeArabic(name || 'زائر')
@@ -616,6 +853,7 @@
       await addDoc(collection(db, 'comments'), {
         name: name || 'زائر',
         text: text,
+        likes: 0,
         createdAt: serverTimestamp()
       });
       localStorage.setItem(lastKey, sig);
@@ -631,7 +869,7 @@
     btn.textContent = 'إرسال التعليق';
   };
 
-  /* ===== معرض الصور (بالأحدث) ===== */
+  /* ===== معرض الصور ===== */
   async function loadGallery() {
     const grid = document.getElementById('galleryGrid');
     const empty = document.getElementById('galleryEmpty');
@@ -639,10 +877,7 @@
       const res = await fetch('https://api.github.com/repos/nadeemsakr10000-arch/nedim-site/contents/');
       const files = await res.json();
       let imgs = files.filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
-
-      // ترتيب بالأحدث (الأرقام/الأسماء الأكبر أولاً)
       imgs.sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' }));
-
       if (imgs.length === 0) {
         empty.style.display = 'block';
         return;
@@ -665,7 +900,7 @@
     }
   }
 
-  /* ===== زرار العودة للأعلى ===== */
+  /* ===== العودة للأعلى ===== */
   window.scrollToTop = function() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -677,6 +912,8 @@
 
   loadGallery();
   loadReviews();
+  loadStats();
+  countVisit();
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
