@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نديم صقر | نقاش وديكورات – الزرقا دمياط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Cairo', sans-serif;
+    background:#12100e;
+    color:#f5efe6;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+
+  :root {
+    --gold:#d4af6a;
+    --gold-light:#f0d9a8;
+    --dark:#12100e;
+    --dark-2:#1c1815;
+    --cream:#f5efe6;
+  }
+
+  header {
+    position:fixed; top:0; right:0; left:0;
+    z-index:100;
+    background:rgba(18,16,14,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(212,175,106,0.25);
+    padding:14px 6%;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo {
+    font-weight:800; font-size:1.3rem;
+    color:var(--gold);
+    letter-spacing:1px;
+  }
+  .logo span { color:var(--cream); }
+  .nav-btns { display:flex; gap:10px; }
+  .nav-btn {
+    padding:9px 20px; border-radius:50px;
+    font-size:0.9rem; font-weight:600;
+    cursor:pointer; border:none;
+    transition:0.3s;
+    text-decoration:none;
+  }
+  .btn-gold {
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#1a1408;
+  }
+  .btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(212,175,106,0.4); }
+  .btn-outline {
+    background:transparent;
+    color:var(--gold);
+    border:1.5px solid var(--gold);
+  }
+  .btn-outline:hover { background:var(--gold); color:#1a1408; }
+
+  .hero {
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    justify-content:center; align-items:center;
+    text-align:center;
+    padding:120px 6% 60px;
+    position:relative;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(212,175,106,0.15), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(212,175,106,0.1), transparent 45%),
+      var(--dark);
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(212,175,106,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,106,0.04) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(circle at center, black 30%, transparent 80%);
+  }
+  .hero-content { position:relative; z-index:2; max-width:800px; }
+  .hero-tag {
+    display:inline-block;
+    padding:6px 18px;
+    border:1px solid rgba(212,175,106,0.5);
+    border-radius:50px;
+    font-size:0.85rem;
+    color:var(--gold-light);
+    margin-bottom:22px;
+    letter-spacing:1px;
+  }
+  .hero h1 {
+    font-size:clamp(2rem, 6vw, 3.6rem);
+    font-weight:800;
+    line-height:1.4;
+    margin-bottom:18px;
+  }
+  .hero h1 .gold { color:var(--gold); }
+  .hero p {
+    font-size:clamp(1rem, 2.5vw, 1.25rem);
+    color:#c9bfb0;
+    margin-bottom:34px;
+    max-width:620px; margin-right:auto; margin-left:auto;
+  }
+  .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .hero-actions a {
+    padding:14px 32px; border-radius:50px;
+    font-weight:700; font-size:1rem;
+    text-decoration:none;
+    transition:0.3s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .cta-primary {
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#1a1408;
+  }
+  .cta-primary:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(212,175,106,0.45); }
+  .cta-whats {
+    background:#25d366; color:#fff;
+  }
+  .cta-whats:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(37,211,102,0.4); }
+
+  section { padding:80px 6%; }
+  .section-title {
+    text-align:center; margin-bottom:50px;
+  }
+  .section-title h2 {
+    font-size:clamp(1.6rem, 4vw, 2.4rem);
+    font-weight:800;
+    margin-bottom:10px;
+  }
+  .section-title h2 .gold { color:var(--gold); }
+  .section-title p { color:#a89d8c; font-size:1rem; }
+
+  .services { background:var(--dark-2); }
+  .services-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:24px;
+    max-width:1100px; margin:0 auto;
+  }
+  .service-card {
+    background:linear-gradient(145deg, #221d18, #181410);
+    border:1px solid rgba(212,175,106,0.18);
+    border-radius:20px;
+    padding:34px 26px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+  }
+  .service-card::before {
+    content:'';
+    position:absolute; top:0; right:0;
+    width:100%; height:3px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform:scaleX(0);
+    transition:0.4s;
+  }
+  .service-card:hover {
+    transform:translateY(-8px);
+    border-color:rgba(212,175,106,0.5);
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  }
+  .service-card:hover::before { transform:scaleX(1); }
+  .service-icon {
+    width:56px; height:56px;
+    border-radius:16px;
+    background:rgba(212,175,106,0.12);
+    border:1px solid rgba(212,175,106,0.3);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem;
+    margin-bottom:18px;
+  }
+  .service-card h3 {
+    font-size:1.2rem; font-weight:700;
+    color:var(--gold-light);
+    margin-bottom:10px;
+  }
+  .service-card p { color:#b3a897; font-size:0.95rem; }
+
+  .why-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+    max-width:1000px; margin:0 auto;
+  }
+  .why-item {
+    text-align:center;
+    padding:26px 18px;
+    background:rgba(212,175,106,0.06);
+    border-radius:16px;
+    border:1px solid rgba(212,175,106,0.15);
+  }
+  .why-item .num {
+    font-size:2rem; font-weight:800;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  .why-item p { color:#c9bfb0; font-size:0.95rem; }
+
+  .booking {
+    background:var(--dark-2);
+    text-align:center;
+  }
+  .booking-card {
+    max-width:560px; margin:0 auto;
+    background:linear-gradient(145deg, #221d18, #181410);
+    border:1px solid rgba(212,175,106,0.25);
+    border-radius:24px;
+    padding:40px 32px;
+  }
+  .booking-card input,
+  .booking-card select {
+    width:100%;
+    padding:14px 16px;
+    margin-bottom:14px;
+    border-radius:12px;
+    border:1px solid rgba(212,175,106,0.25);
+    background:#12100e;
+    color:var(--cream);
+    font-family:'Cairo', sans-serif;
+    font-size:0.95rem;
+    outline:none;
+    transition:0.3s;
+  }
+  .booking-card input:focus,
+  .booking-card select:focus {
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(212,175,106,0.15);
+  }
+  .booking-card button {
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:none;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#1a1408;
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    font-size:1.05rem;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:6px;
+  }
+  .booking-card button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(212,175,106,0.4);
+  }
+
+  footer {
+    text-align:center;
+    padding:34px 6%;
+    border-top:1px solid rgba(212,175,106,0.15);
+    color:#8a8070;
+    font-size:0.9rem;
+  }
+  footer .gold { color:var(--gold); }
+
+  .reveal { opacity:0; transform:translateY(30px); transition:0.7s ease; }
+  .reveal.active { opacity:1; transform:translateY(0); }
+
+  @media (max-width:640px) {
+    header { padding:12px 4%; }
+    .logo { font-size:1.05rem; }
+    .nav-btn { padding:8px 14px; font-size:0.8rem; }
+    section { padding:60px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">نديم <span>صقر</span></div>
+  <div class="nav-btns">
+    <a href="#booking" class="nav-btn btn-gold">احجز الآن</a>
+    <a href="https://wa.me/01022401156" target="_blank" class="nav-btn btn-outline">واتساب</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✦ فخامة تليق ببيتك ✦</span>
+    <h1>نديم <span class="gold">صقر</span><br>ديكورات كلاسيك ومودرن</h1>
+    <p>
+      نقاش محترف في الزرقا – دمياط – دمياط الجديدة.
+      نحوّل جدرانك وأسقفك إلى تحف فنية تجمع بين أصالة الكلاسيك وأناقة المودرن.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="cta-primary">📅 احجز موعدك</a>
+      <a href="https://wa.me/01022401156" target="_blank" class="cta-whats">💬 واتساب مباشر</a>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-title reveal">
+    <h2>خدماتنا <span class="gold">المميزة</span></h2>
+    <p>كل ما تحتاجه لبيت يجمع بين الفخامة والذوق الرفيع</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏛️</div>
+      <h3>ديكور كلاسيك</h3>
+      <p>نقوش وفنون كلاسيكية أصيلة تعكس فخامة وعراقة المكان بلمسات ذهبية مميزة.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">✨</div>
+      <h3>ديكور مودرن</h3>
+      <p>تصاميم عصرية بسيطة وأنيقة تناسب الذوق الحديث وتبرز جمال المساحات.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>دهانات وديكورات</h3>
+      <p>جميع أنواع الدهانات والديكورات للجدران والأسقف بأحدث التقنيات والألوان.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🖌️</div>
+      <h3>نقاش محترف</h3>
+      <p>خبرة وإتقان في التنفيذ، اهتمام بأدق التفاصيل لضمان نتيجة تليق ببيتك.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title reveal">
+    <h2>ليه <span class="gold">تختارني؟</span></h2>
+    <p>لأن بيتك يستاهل الأفضل</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="num">+10</div>
+      <p>سنوات خبرة في مجال النقاش والديكور</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="num">+200</div>
+      <p>مشروع ناجح في الزرقا ودمياط والجديدة</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="num">100%</div>
+      <p>جودة وإتقان في التنفيذ والالتزام بالمواعيد</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="num">★</div>
+      <p>رضا العملاء هو أهم ما نعتز به</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="section-title reveal">
+    <h2>احجز <span class="gold">موعدك</span></h2>
+    <p>املأ البيانات وسنتواصل معك في أقرب وقت</p>
+  </div>
+  <div class="booking-card reveal">
+    <input type="text" id="name" placeholder="الاسم بالكامل">
+    <input type="tel" id="phone" placeholder="رقم الهاتف">
+    <select id="service">
+      <option value="">اختر نوع الخدمة</option>
+      <option>ديكور كلاسيك</option>
+      <option>ديكور مودرن</option>
+      <option>دهانات وديكورات</option>
+      <option>نقاش عام</option>
+    </select>
+    <input type="text" id="address" placeholder="العنوان (الزرقا / دمياط / دمياط الجديدة)">
+    <button onclick="sendBooking()">إرسال طلب الحجز</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 <span class="gold">نديم صقر</span> – كل الحقوق محفوظة</p>
+  <p style="margin-top:6px; font-size:0.8rem;">الزرقا – دمياط – دمياط الجديدة</p>
+</footer>
+
+<script>
+  function sendBooking() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const address = document.getElementById('address').value.trim();
+
+    if (!name || !phone || !service) {
+      alert('من فضلك املأ الاسم ورقم الهاتف ونوع الخدمة');
+      return;
+    }
+
+    const msg = `مرحباً نديم، أريد حجز موعد:%0A%0A` +
+      `👤 الاسم: ${name}%0A` +
+      `📞 الهاتف: ${phone}%0A` +
+      `🎨 الخدمة: ${service}%0A` +
+      `📍 العنوان: ${address || 'غير محدد'}`;
+
+    window.open(`https://wa.me/201022401156?text=${msg}`, '_blank');
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior:'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
