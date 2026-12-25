@@ -82,8 +82,7 @@
     max-width:600px; margin-right:auto; margin-left:auto;
   }
 
-  /* زرار إعجاب الصفحة */
-  .hero-like { margin-top:16px; position:relative; z-index:2; }
+  .hero-like { margin-top:18px; position:relative; z-index:2; }
   .page-like-btn {
     display:inline-flex; align-items:center; gap:8px;
     padding:10px 26px; border-radius:50px;
@@ -277,39 +276,26 @@
   .contact-card .sub { color:#c9bfb0; font-size:0.95rem; direction:ltr; letter-spacing:1px; }
   .contact-card.whats .title { color:#5ee88b; }
 
-  .admin-secret {
-    position:fixed; bottom:12px; right:12px; z-index:999;
-    width:26px; height:26px; border-radius:50%;
-    background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.15);
-    border:1px solid rgba(255,255,255,0.08);
-    font-family:'Cairo', sans-serif; font-size:0.68rem;
+  /* الأزرار المخفية 1 و 2 */
+  .admin-secret, .stats-secret {
+    position:fixed; bottom:12px; z-index:999;
+    width:28px; height:28px; border-radius:50%;
+    background:rgba(18,16,14,0.6); color:rgba(212,175,106,0.55);
+    border:1px solid rgba(212,175,106,0.25);
+    font-family:'Cairo', sans-serif; font-size:0.7rem;
     cursor:pointer; display:flex; align-items:center; justify-content:center;
     transition:0.3s;
   }
-  .admin-secret:hover { background:rgba(212,175,106,0.15); color:rgba(212,175,106,0.6); }
-
-  .stats-secret {
-    position:fixed; bottom:12px; left:12px; z-index:999;
-    width:26px; height:26px; border-radius:50%;
-    background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.15);
-    border:1px solid rgba(255,255,255,0.08);
-    font-family:'Cairo', sans-serif; font-size:0.68rem;
-    cursor:pointer; display:flex; align-items:center; justify-content:center;
-    transition:0.3s;
-  }
-  .stats-secret:hover { background:rgba(212,175,106,0.15); color:rgba(212,175,106,0.6); }
-
-  .wa-float {
-    position:fixed; bottom:48px; left:14px; z-index:998;
-    width:52px; height:52px; border-radius:50%;
-    background:#25d366; color:#fff;
-    display:none; align-items:center; justify-content:center;
-    font-size:1.5rem; text-decoration:none;
-    box-shadow:0 6px 18px rgba(37,211,102,0.4);
+  .admin-secret { right:12px; }
+  .stats-secret { left:12px; }
+  .admin-secret:hover, .stats-secret:hover {
+    background:rgba(212,175,106,0.25);
+    color:#fff;
+    border-color:rgba(212,175,106,0.6);
   }
 
   .to-top {
-    position:fixed; bottom:46px; right:14px; z-index:997;
+    position:fixed; bottom:48px; right:14px; z-index:997;
     width:44px; height:44px; border-radius:50%;
     background:var(--grad-gold); color:#1a1408;
     border:none; font-size:1.3rem; font-weight:800;
@@ -329,7 +315,6 @@
   footer .gold { color:var(--gold); }
   footer .phone { color:var(--gold-light); font-weight:700; direction:ltr; display:inline-block; }
 
-  /* مودال الإحصائيات */
   .stats-modal {
     display:none; position:fixed; inset:0; z-index:2001;
     background:linear-gradient(180deg, #12100e 0%, #1a1511 100%);
@@ -337,13 +322,8 @@
     padding:80px 6% 40px;
   }
   .stats-modal.open { display:block; }
-  .stats-page-title {
-    text-align:center; margin-bottom:40px;
-  }
-  .stats-page-title h2 {
-    font-size:clamp(1.6rem, 4vw, 2.2rem);
-    font-weight:800;
-  }
+  .stats-page-title { text-align:center; margin-bottom:40px; }
+  .stats-page-title h2 { font-size:clamp(1.6rem, 4vw, 2.2rem); font-weight:800; }
   .stats-page-title h2 .gold {
     background:var(--grad-gold);
     -webkit-background-clip:text;
@@ -401,7 +381,6 @@
     .services { padding:12px 5% 40px; }
     section { padding:40px 5%; }
     .gallery-grid { grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
-    .wa-float { display:flex; }
   }
 </style>
 </head>
@@ -534,7 +513,6 @@
   <img id="lightboxImg" src="" alt="صورة العمل">
 </div>
 
-<!-- صفحة الإحصائيات -->
 <div class="stats-modal" id="statsModal">
   <button class="stats-close" onclick="closeStats()">✕</button>
   <div class="stats-page-title">
@@ -557,7 +535,6 @@
 
 <button class="admin-secret" onclick="adminLogin()">1</button>
 <button class="stats-secret" onclick="statsLogin()">2</button>
-<a href="https://wa.me/201022401156?text=مرحبا%20نديم%2C%20أريد%20الاستفسار%20عن%20خدمات%20الديكور" target="_blank" class="wa-float">💬</a>
 <button class="to-top" id="toTop" onclick="scrollToTop()">↑</button>
 
 <script type="module">
@@ -583,7 +560,6 @@
   let currentPageLikes = 0;
   let currentVisits = 0;
 
-  /* ===== الإدارة ===== */
   window.adminLogin = function() {
     const pass = prompt('أدخل كلمة السر:');
     if (pass === null) return;
@@ -596,7 +572,6 @@
     alert('تم فتح وضع الإدارة ✅');
   };
 
-  /* ===== إحصائيات (زرار 2) ===== */
   window.statsLogin = function() {
     const pass = prompt('أدخل كلمة السر:');
     if (pass === null) return;
@@ -623,7 +598,6 @@
     }
   }
 
-  /* ===== إعجاب الصفحة ===== */
   window.likePage = async function() {
     if (localStorage.getItem('nedim_page_liked')) {
       alert('لقد أعجبت بالصفحة بالفعل ❤️');
@@ -667,7 +641,6 @@
     }
   }
 
-  /* ===== Lightbox ===== */
   window.openLightbox = function(src) {
     document.getElementById('lightboxImg').src = src;
     document.getElementById('lightbox').classList.add('open');
@@ -683,7 +656,6 @@
     }
   });
 
-  /* ===== فلتر الكلمات الممنوعة ===== */
   function normalizeArabic(str) {
     return str
       .replace(/[\u064B-\u065F\u0670]/g, '')
@@ -717,7 +689,6 @@
     return false;
   }
 
-  /* ===== التعليقات ===== */
   function isCommentLiked(id) {
     return !!localStorage.getItem('nedim_liked_comment_' + id);
   }
@@ -869,7 +840,6 @@
     btn.textContent = 'إرسال التعليق';
   };
 
-  /* ===== معرض الصور ===== */
   async function loadGallery() {
     const grid = document.getElementById('galleryGrid');
     const empty = document.getElementById('galleryEmpty');
@@ -900,7 +870,6 @@
     }
   }
 
-  /* ===== العودة للأعلى ===== */
   window.scrollToTop = function() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
