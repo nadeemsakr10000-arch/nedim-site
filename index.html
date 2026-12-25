@@ -23,13 +23,10 @@
   }
 
   header {
-    position:fixed; top:0; right:0; left:0;
-    z-index:100;
-    background:rgba(18,16,14,0.85);
-    backdrop-filter:blur(12px);
+    position:fixed; top:0; right:0; left:0; z-index:100;
+    background:rgba(18,16,14,0.85); backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(212,175,106,0.25);
-    padding:14px 6%;
-    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 6%; display:flex; justify-content:space-between; align-items:center;
   }
   .logo { font-weight:800; font-size:1.3rem; color:var(--gold); letter-spacing:1px; }
   .logo span { color:var(--cream); }
@@ -100,12 +97,6 @@
   .service-card h3 { font-size:1.2rem; font-weight:700; color:var(--gold-light); margin-bottom:10px; }
   .service-card p { color:#b3a897; font-size:0.95rem; }
 
-  .why-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; max-width:1000px; margin:0 auto; }
-  .why-item { text-align:center; padding:26px 18px; background:rgba(212,175,106,0.06); border-radius:16px; border:1px solid rgba(212,175,106,0.15); }
-  .why-item .num { font-size:2rem; font-weight:800; color:var(--gold); margin-bottom:8px; }
-  .why-item p { color:#c9bfb0; font-size:0.95rem; }
-
-  /* ===== معرض الأعمال ===== */
   .gallery { background:var(--dark-2); }
   .gallery-grid {
     display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:16px;
@@ -121,6 +112,11 @@
     text-align:center; color:#8a8070; font-size:0.95rem; padding:30px;
     border:1px dashed rgba(212,175,106,0.3); border-radius:16px; max-width:600px; margin:0 auto;
   }
+
+  .why-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; max-width:1000px; margin:0 auto; }
+  .why-item { text-align:center; padding:26px 18px; background:rgba(212,175,106,0.06); border-radius:16px; border:1px solid rgba(212,175,106,0.15); }
+  .why-item .num { font-size:2rem; font-weight:800; color:var(--gold); margin-bottom:8px; }
+  .why-item p { color:#c9bfb0; font-size:0.95rem; }
 
   .booking { text-align:center; }
   .booking-card {
@@ -141,39 +137,6 @@
     font-family:'Cairo', sans-serif; font-weight:800; font-size:1.05rem; cursor:pointer; transition:0.3s; margin-top:6px;
   }
   .booking-card button:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(212,175,106,0.4); }
-
-  /* ===== زرار تعديل الصور ===== */
-  .admin-area { text-align:center; padding:30px 6% 10px; background:var(--dark-2); }
-  .admin-btn {
-    padding:10px 24px; border-radius:50px; border:1px solid rgba(212,175,106,0.4);
-    background:transparent; color:#a89d8c; font-family:'Cairo', sans-serif; font-size:0.85rem;
-    cursor:pointer; transition:0.3s;
-  }
-  .admin-btn:hover { color:var(--gold); border-color:var(--gold); }
-
-  /* ===== المودال ===== */
-  .modal {
-    display:none; position:fixed; inset:0; z-index:1000;
-    background:rgba(0,0,0,0.85); backdrop-filter:blur(5px);
-    padding:20px; overflow-y:auto;
-  }
-  .modal.open { display:flex; align-items:flex-start; justify-content:center; }
-  .modal-box {
-    background:linear-gradient(145deg, #221d18, #181410); border:1px solid rgba(212,175,106,0.3);
-    border-radius:20px; padding:28px 24px; max-width:480px; width:100%; margin-top:50px;
-  }
-  .modal-box h3 { color:var(--gold-light); font-size:1.2rem; margin-bottom:14px; text-align:center; }
-  .modal-box input[type="password"], .modal-box input[type="text"], .modal-box input[type="file"] {
-    width:100%; padding:12px 14px; margin-bottom:12px; border-radius:10px;
-    border:1px solid rgba(212,175,106,0.25); background:#12100e; color:var(--cream);
-    font-family:'Cairo', sans-serif; font-size:0.9rem; outline:none;
-  }
-  .modal-box button {
-    width:100%; padding:12px; border-radius:10px; border:none; margin-top:6px;
-    font-family:'Cairo', sans-serif; font-weight:700; font-size:0.95rem; cursor:pointer;
-  }
-  .modal-btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#1a1408; }
-  .modal-btn-close { background:rgba(255,255,255,0.08); color:#c9bfb0; margin-top:10px; }
 
   footer { text-align:center; padding:34px 6%; border-top:1px solid rgba(212,175,106,0.15); color:#8a8070; font-size:0.9rem; }
   footer .gold { color:var(--gold); }
@@ -234,9 +197,7 @@
     <p>نماذج من أعمالي الفنية</p>
   </div>
   <div id="galleryGrid" class="gallery-grid"></div>
-  <div id="galleryEmpty" class="gallery-empty reveal">
-    ✦ صور أعمالي ستظهر هنا قريباً ✦
-  </div>
+  <div id="galleryEmpty" class="gallery-empty reveal">✦ صور أعمالي ستظهر هنا قريباً ✦</div>
 </section>
 
 <section>
@@ -272,41 +233,14 @@
   </div>
 </section>
 
-<!-- زرار تعديل الصور -->
-<div class="admin-area">
-  <button class="admin-btn" onclick="openAdmin()">⚙️ تعديل الصور</button>
-</div>
-
 <footer>
   <p>© 2024 <span class="gold">نديم صقر</span> – كل الحقوق محفوظة</p>
   <p style="margin-top:6px; font-size:0.8rem;">الزرقا – دمياط – دمياط الجديدة</p>
 </footer>
 
-<!-- مودال الباسورد -->
-<div class="modal" id="passModal">
-  <div class="modal-box">
-    <h3>🔒 أدخل كلمة السر</h3>
-    <input type="password" id="adminPass" placeholder="كلمة السر">
-    <button class="modal-btn-gold" onclick="checkPass()">دخول</button>
-    <button class="modal-btn-close" onclick="closeModal('passModal')">إلغاء</button>
-  </div>
-</div>
-
-<!-- مودال إضافة الصور -->
-<div class="modal" id="uploadModal">
-  <div class="modal-box">
-    <h3>📸 إضافة صور الأعمال</h3>
-    <input type="file" id="imgInput" accept="image/*" multiple>
-    <button class="modal-btn-gold" onclick="addImages()">إضافة الصور</button>
-    <button class="modal-btn-close" onclick="closeModal('uploadModal')">إغلاق</button>
-    <p style="font-size:0.75rem; color:#8a8070; text-align:center; margin-top:10px;">الصور تُحفظ في هذا المتصفح وتظهر فوراً</p>
-  </div>
-</div>
-
 <script>
   const WA = '201022401156';
 
-  /* ===== الحجز ===== */
   function sendBooking() {
     const name = document.getElementById('name').value.trim();
     const phone = document.getElementById('phone').value.trim();
@@ -324,81 +258,34 @@
     window.open(`https://wa.me/${WA}?text=${msg}`, '_blank');
   }
 
-  /* ===== معرض الصور ===== */
-  const KEY = 'nedim_gallery_images';
-  const PASS = 'nedim123';
-
-  function loadGallery() {
-    const imgs = JSON.parse(localStorage.getItem(KEY) || '[]');
+  /* ===== معرض الصور من المستودع ===== */
+  async function loadGallery() {
     const grid = document.getElementById('galleryGrid');
     const empty = document.getElementById('galleryEmpty');
-    grid.innerHTML = '';
-    if (imgs.length === 0) {
+    try {
+      const res = await fetch('https://api.github.com/repos/nadeemsakr10000-arch/nedim-site/contents/');
+      const files = await res.json();
+      const imgs = files.filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
+      if (imgs.length === 0) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      imgs.forEach(f => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        const img = document.createElement('img');
+        img.src = f.download_url;
+        img.loading = 'lazy';
+        div.appendChild(img);
+        grid.appendChild(div);
+      });
+    } catch (e) {
       empty.style.display = 'block';
-      return;
-    }
-    empty.style.display = 'none';
-    imgs.forEach(src => {
-      const div = document.createElement('div');
-      div.className = 'gallery-item';
-      const img = document.createElement('img');
-      img.src = src;
-      div.appendChild(img);
-      grid.appendChild(div);
-    });
-  }
-
-  function openAdmin() {
-    document.getElementById('passModal').classList.add('open');
-  }
-
-  function checkPass() {
-    const val = document.getElementById('adminPass').value;
-    if (val === PASS) {
-      closeModal('passModal');
-      document.getElementById('adminPass').value = '';
-      document.getElementById('uploadModal').classList.add('open');
-    } else {
-      alert('كلمة السر غير صحيحة');
     }
   }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
-
-  function addImages() {
-    const input = document.getElementById('imgInput');
-    const files = Array.from(input.files || []);
-    if (files.length === 0) {
-      alert('اختر صورة واحدة على الأقل');
-      return;
-    }
-    const imgs = JSON.parse(localStorage.getItem(KEY) || '[]');
-    let loaded = 0;
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = e => {
-        imgs.push(e.target.result);
-        loaded++;
-        if (loaded === files.length) {
-          try {
-            localStorage.setItem(KEY, JSON.stringify(imgs));
-            loadGallery();
-            input.value = '';
-            alert('تمت إضافة الصور بنجاح ✅');
-          } catch (err) {
-            alert('المساحة ممتلئة، جرّب صور أصغر أو امسح بعض الصور');
-          }
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
   loadGallery();
 
-  /* ===== تأثير الظهور ===== */
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
